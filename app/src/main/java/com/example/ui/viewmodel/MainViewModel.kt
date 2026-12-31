@@ -21,6 +21,7 @@ import com.example.data.model.MemeTemplate
 import com.example.data.model.SavedSticker
 import com.example.data.model.StickerAccent
 import com.example.data.model.SuggestedSticker
+import com.example.data.model.ThemeMode
 import com.example.data.model.UserPreferences
 import com.example.data.preferences.UserPreferencesRepository
 import com.example.data.repository.MemeRepository
@@ -551,7 +552,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun setHumorTone(tone: HumorTone) = viewModelScope.launch { prefsRepo.setHumorTone(tone) }
     fun setBubbleSize(size: BubbleSize) = viewModelScope.launch { prefsRepo.setBubbleSize(size) }
     fun setAutoHideOnSnap(enabled: Boolean) = viewModelScope.launch { prefsRepo.setAutoHideOnSnap(enabled) }
-    fun setDarkMode(enabled: Boolean) = viewModelScope.launch { prefsRepo.setDarkMode(enabled) }
+    fun setThemeMode(mode: ThemeMode) = viewModelScope.launch { prefsRepo.setThemeMode(mode) }
     fun setHapticsEnabled(enabled: Boolean) = viewModelScope.launch { prefsRepo.setHapticsEnabled(enabled) }
 
     fun clearStickerCache() {

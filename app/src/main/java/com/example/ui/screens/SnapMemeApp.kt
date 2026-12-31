@@ -6,6 +6,7 @@ import android.media.projection.MediaProjectionManager
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -73,6 +74,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.example.R
 import com.example.data.model.MemeRegion
+import com.example.data.model.ThemeMode
 import com.example.overlay.OverlayBubbleService
 import com.example.overlay.OverlaySessionState
 import com.example.ui.components.HalftoneBackground
@@ -143,7 +145,13 @@ fun SnapMemeApp(viewModel: MainViewModel) {
         projectionLauncher.launch(manager.createScreenCaptureIntent())
     }
 
-    SnapMemeTheme(darkTheme = prefs.darkModeEnabled) {
+    val isDark = when (prefs.themeMode) {
+        ThemeMode.SYSTEM -> isSystemInDarkTheme()
+        ThemeMode.LIGHT -> false
+        ThemeMode.DARK -> true
+    }
+
+    SnapMemeTheme(darkTheme = isDark) {
         val extras = LocalStickerExtras.current
 
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
@@ -275,7 +283,7 @@ fun SnapMemeApp(viewModel: MainViewModel) {
                                     onToneChange = viewModel::setHumorTone,
                                     onBubbleSizeChange = viewModel::setBubbleSize,
                                     onAutoHideChange = viewModel::setAutoHideOnSnap,
-                                    onDarkModeChange = viewModel::setDarkMode,
+                                    onThemeModeChange = viewModel::setThemeMode,
                                     onHapticsChange = viewModel::setHapticsEnabled,
                                     onClearCache = viewModel::clearStickerCache
                                 )

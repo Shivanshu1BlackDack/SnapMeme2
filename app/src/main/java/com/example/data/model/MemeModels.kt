@@ -58,6 +58,17 @@ enum class StickerAccent(val code: String, val label: String, val hex: Long) {
     }
 }
 
+enum class ThemeMode(val code: String, val label: String) {
+    SYSTEM("system", "Device"),
+    LIGHT("light", "Light"),
+    DARK("dark", "Dark");
+
+    companion object {
+        fun fromCode(code: String): ThemeMode =
+            entries.firstOrNull { it.code == code } ?: SYSTEM
+    }
+}
+
 data class MemeTemplate(
     val id: String,
     val title: String,
@@ -148,7 +159,7 @@ data class UserPreferences(
     val humorTone: HumorTone = HumorTone.BALANCED,
     val bubbleSize: BubbleSize = BubbleSize.NORMAL,
     val autoHideOnSnap: Boolean = true,
-    val darkModeEnabled: Boolean = false,
+    val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val hapticsEnabled: Boolean = true
 )
 

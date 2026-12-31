@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import com.example.data.model.BubbleSize
 import com.example.data.model.HumorTone
 import com.example.data.model.InsertMode
+import com.example.data.model.ThemeMode
 import com.example.data.model.UserPreferences
 import com.example.ui.components.PopActionButton
 import com.example.ui.components.PopChip
@@ -47,7 +48,7 @@ fun SettingsScreen(
     onToneChange: (HumorTone) -> Unit,
     onBubbleSizeChange: (BubbleSize) -> Unit,
     onAutoHideChange: (Boolean) -> Unit,
-    onDarkModeChange: (Boolean) -> Unit,
+    onThemeModeChange: (ThemeMode) -> Unit,
     onHapticsChange: (Boolean) -> Unit,
     onClearCache: () -> Unit
 ) {
@@ -199,14 +200,32 @@ fun SettingsScreen(
                         tag = "toggle_haptics",
                         onCheckedChange = onHapticsChange
                     )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    ToggleSettingRow(
-                        title = "Comic Ink Dark Mode",
-                        subtitle = "High-contrast dark canvas with glowing sticker edges",
-                        checked = prefs.darkModeEnabled,
-                        tag = "toggle_dark_mode",
-                        onCheckedChange = onDarkModeChange
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Text(
+                        text = "App & Overlay Theme",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface
                     )
+                    Text(
+                        text = "Follows your phone's dark mode automatically when set to Device",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        ThemeMode.entries.forEach { mode ->
+                            PopChip(
+                                label = mode.label,
+                                selected = prefs.themeMode == mode,
+                                onClick = { onThemeModeChange(mode) },
+                                selectedColor = extras.badgeYellow,
+                                modifier = Modifier.testTag("theme_mode_${mode.code}")
+                            )
+                        }
+                    }
                 }
             }
 

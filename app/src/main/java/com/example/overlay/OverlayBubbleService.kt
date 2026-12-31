@@ -10,6 +10,7 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.PixelFormat
 import android.hardware.display.DisplayManager
@@ -37,6 +38,7 @@ import com.example.ai.MemeAiMatcher
 import com.example.data.local.MemeDatabase
 import com.example.data.model.InsertMode
 import com.example.data.model.SuggestedSticker
+import com.example.data.model.ThemeMode
 import com.example.data.model.UserPreferences
 import com.example.data.preferences.UserPreferencesRepository
 import com.example.data.repository.MemeRepository
@@ -572,10 +574,19 @@ class OverlayBubbleService : Service() {
             WindowManager.LayoutParams.TYPE_PHONE
         }
 
+        val systemNight = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+            Configuration.UI_MODE_NIGHT_YES
+        val isDark = when (currentPrefs.themeMode) {
+            ThemeMode.SYSTEM -> systemNight
+            ThemeMode.LIGHT -> false
+            ThemeMode.DARK -> true
+        }
+
         val tray = OverlayUiFactory.createTrayView(
             context = this,
             state = state,
             defaultInsertMode = currentPrefs.defaultInsertMode,
+            isDark = isDark,
             preRenderedBitmaps = preRenderedBitmaps,
             onClose = { dismissTray() },
             onRetry = { triggerOneTapSnap() },

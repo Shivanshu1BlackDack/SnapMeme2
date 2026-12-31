@@ -10,6 +10,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.example.data.model.BubbleSize
 import com.example.data.model.HumorTone
 import com.example.data.model.InsertMode
+import com.example.data.model.ThemeMode
 import com.example.data.model.UserPreferences
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -27,6 +28,7 @@ class UserPreferencesRepository(private val context: Context) {
         val HUMOR_TONE = stringPreferencesKey("humor_tone")
         val BUBBLE_SIZE = stringPreferencesKey("bubble_size")
         val AUTO_HIDE_ON_SNAP = booleanPreferencesKey("auto_hide_on_snap")
+        val THEME_MODE = stringPreferencesKey("theme_mode")
         val DARK_MODE = booleanPreferencesKey("dark_mode")
         val HAPTICS = booleanPreferencesKey("haptics")
     }
@@ -45,7 +47,8 @@ class UserPreferencesRepository(private val context: Context) {
                 prefs[Keys.BUBBLE_SIZE] ?: BubbleSize.NORMAL.code
             ),
             autoHideOnSnap = prefs[Keys.AUTO_HIDE_ON_SNAP] ?: true,
-            darkModeEnabled = prefs[Keys.DARK_MODE] ?: false,
+            themeMode = prefs[Keys.THEME_MODE]?.let { ThemeMode.fromCode(it) }
+                ?: if (prefs[Keys.DARK_MODE] == true) ThemeMode.DARK else ThemeMode.SYSTEM,
             hapticsEnabled = prefs[Keys.HAPTICS] ?: true
         )
     }
@@ -87,8 +90,11 @@ class UserPreferencesRepository(private val context: Context) {
         context.snapMemeDataStore.edit { it[Keys.AUTO_HIDE_ON_SNAP] = enabled }
     }
 
-    suspend fun setDarkMode(enabled: Boolean) {
-        context.snapMemeDataStore.edit { it[Keys.DARK_MODE] = enabled }
+    suspend fun setThemeMode(mode: ThemeMode) {
+        context.snapMemeDataStore.edit {
+            it[Keys.THEME_MODE] = mode.code
+            it[Keys.DARK_MODE] = (mode == ThemeMode.DARK)
+        }
     }
 
     suspend fun setHapticsEnabled(enabled: Boolean) {
