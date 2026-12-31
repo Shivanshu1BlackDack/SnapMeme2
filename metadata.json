@@ -1,0 +1,6 @@
+{
+  "name": "SnapMeme",
+  "description": "Floating bubble meme sticker assistant that captures chat screenshots with one tap and suggests trending Global English and Hindi/Desi stickers with custom AI captions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
